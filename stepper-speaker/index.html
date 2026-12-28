@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The name shown in the browser tab -->
+  <title>Stepper Motor Speaker</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <div class="page">
+    <div class="side">
+      <!-- Link to the portfolio homepage. "../" means the folder above this one. -->
+      <a class="home" href="../">Ayla Rinsky Bryant</a>
+
+      <!-- The contents bar. Filled in automatically from the sections below. -->
+      <nav aria-label="Contents"></nav>
+    </div>
+
+    <!--
+      THE SECTIONS, in page order.
+        id        = the link address (e.g. index.html#batteries)
+        data-nav  = the short name in the contents bar (leave it out for no link)
+        data-file = the markdown file the section's text comes from
+      Move a line to reorder the page. Copy a line to add a section.
+    -->
+    <main>
+      <header data-file="content/title.md"></header>
+
+      <section id="about" data-nav="About" data-file="content/stepper.md"></section>
+    </main>
+  </div>
+
+  <script src="../marked.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

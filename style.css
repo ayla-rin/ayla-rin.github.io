@@ -1,0 +1,185 @@
+/* ---------- SETTINGS: change the look of the page here ---------- */
+:root {
+  --font: Arial, Helvetica, sans-serif;
+  --background: #ffffff;
+  --text: #000000;
+  --accent: #D0021B;          /* links and the current section */
+  --banner: #F26B6B;          /* bottom banner on the homepage */
+  --banner-text: #000000;
+  --banner-height: 290px;
+
+  --name-size: 32px;          /* homepage link, top left */
+  --title-size: 32px;
+  --heading-size: 24px;
+  --body-size: 18px;
+  --caption-size: 13px;
+  --line-height: 1.5;
+
+  --left-margin: 48px;        /* browser edge to your name and the contents bar */
+  --sidebar-width: 160px;     /* contents bar */
+  --sidebar-gap: 48px;        /* contents bar to the text and photos */
+  --text-width: 860px;        /* longest line of text; photos fill the browser */
+  --beside-width: 45%;        /* the photo next to the text */
+  --photos-per-row: 2;
+  --links-per-row: 3;         /* inspiration thumbnails */
+  --gallery-width: 90%;      /* smaller number = smaller gallery, e.g. 70% */
+  --gallery-shape: 3 / 2;     /* frame that gallery photos fit inside, uncropped */
+
+  --page-margin: 32px;
+  --title-drop: 70px;         /* how far down the title starts (70px = level with "Bryant") */
+  --title-gap: 56px;          /* space between the title and the gallery */
+  --name-gap: 40px;           /* space between your name and the contents bar */
+  --section-gap: 96px;        /* white space between sections */
+  --photo-gap: 24px;
+  --project-width: 70%;      /* homepage project photos: smaller number = smaller, e.g. 60% */
+  --project-align: 0 auto;    /* 0 auto = centered, 0 = left */
+  --project-shift: 240px;      /* moves projects left of centre; 0px = exactly centered */
+  --project-gap: 64px;        /* space between projects on the homepage */
+  --arrow-space: 46px;        /* room for the gallery arrow; photos stop here on the right */
+}
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: var(--page-margin);
+  padding-left: var(--left-margin);
+  font: var(--body-size)/var(--line-height) var(--font);
+  color: var(--text);
+  background: var(--background);
+}
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 16px; }
+h1 { font-size: var(--title-size); font-weight: normal; margin: var(--title-drop) 0 var(--title-gap); }
+h2 { font-size: var(--heading-size); }
+h3 { font-size: var(--body-size); margin-top: 32px; }
+p  { margin: 0 0 16px; }
+h2, h3, p, ul, ol { max-width: var(--text-width); }
+
+.page { display: flex; gap: var(--sidebar-gap); align-items: flex-start; }
+main  { flex: 1; min-width: 0; }
+section { margin-bottom: var(--section-gap); scroll-margin-top: var(--page-margin); }
+section::after { content: ""; display: block; clear: both; }
+
+/* ---------- Homepage link and contents bar ---------- */
+.side { flex: 0 0 var(--sidebar-width); position: sticky; top: var(--page-margin); }
+.home {
+  display: block;
+  margin-bottom: var(--name-gap);
+  color: var(--text);
+  font-size: var(--name-size);
+  line-height: 1.25;
+  text-decoration: none;
+  word-spacing: 100vw;        /* puts each word on its own line */
+}
+.home:hover { color: var(--accent); }
+nav a { display: block; padding: 3px 0; color: var(--text); text-decoration: none; }
+nav a:hover, nav a.current { color: var(--accent); }
+
+/* ---------- Photos and videos ---------- */
+figure { margin: 0; }
+figcaption { font-size: var(--caption-size); margin-top: 8px; }
+img, video { display: block; max-width: 100%; height: auto; }
+.photos img, .photos video, .photos-packed img, .photos-packed video, .links img, .projects img, .photo-beside img, .photo-beside video, .photo-below img, .photo-below video { width: 100%; }
+
+.photo-beside { float: right; width: var(--beside-width); margin: 4px var(--arrow-space) 24px 32px; }
+
+/* Sits under the text and fills the space left of a photo-beside */
+.photo-below { display: flow-root; margin: 24px 0; }
+
+.photos, .photos-packed, .links {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(var(--photos-per-row), minmax(0, 1fr));
+  gap: var(--photo-gap);
+  align-items: start;
+  margin: 24px var(--arrow-space) 32px 0;
+}
+.photos-packed .column { display: flex; flex-direction: column; gap: var(--photo-gap); min-width: 0; }
+.links { grid-template-columns: repeat(var(--links-per-row), minmax(0, 1fr)); }
+
+.gallery {
+  clear: both;
+  display: grid;
+  width: var(--gallery-width);
+  grid-template-columns: var(--arrow-space) minmax(0, 1fr) var(--arrow-space);
+  margin: 0 0 32px;
+}
+.gallery .frame { aspect-ratio: var(--gallery-shape); }
+.gallery .frame { display: grid; grid-template: 100% / 100%; place-items: center; }
+.gallery .slide { width: 100%; height: 100%; min-height: 0; }
+.gallery .slide > * { width: 100%; height: 100%; object-fit: contain; }
+.gallery button {
+  align-self: center;
+  justify-self: start;
+  padding: 16px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 24px var(--font);
+  cursor: pointer;
+}
+.gallery button:last-child { justify-self: end; }
+.gallery button:hover { color: var(--accent); }
+
+.stopmotion img { width: 100%; cursor: pointer; }
+
+/* Grey box shown until the real photo or video is in its folder */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 16px;
+  background: #eeeeee;
+  color: #555555;
+  font-size: var(--caption-size);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.gallery .placeholder { aspect-ratio: auto; }
+
+/* ---------- Homepage ---------- */
+.homepage { --arrow-space: 0px; }                       /* no gallery arrows here */
+.homepage section:first-child { padding-top: var(--title-drop); }
+
+.projects { width: var(--project-width); margin: var(--project-align); position: relative; right: var(--project-shift); display: grid; gap: var(--project-gap); }
+.projects figure { margin: var(--project-align); }
+.projects a { color: var(--text); text-decoration: none; }
+.projects a:hover { color: var(--accent); }
+.projects figcaption { font-size: var(--body-size); }
+
+/* Bottom banner: the negative margins stretch it to the edges of the window */
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: var(--banner-height);
+  margin: 0 calc(var(--page-margin) * -1) calc(var(--page-margin) * -1) calc(var(--left-margin) * -1);
+  padding: 28px var(--page-margin) 72px var(--left-margin);
+  background: var(--banner);
+  color: var(--banner-text);
+}
+footer p { margin: 0; }
+footer a { color: var(--banner-text); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .links-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+footer .top { margin-top: auto; }       /* pushes "back to top" to the bottom */
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  :root { --page-margin: 20px; --left-margin: 20px; --photos-per-row: 1; --links-per-row: 1; --gallery-width: 100%; --project-width: 100%; --project-shift: 0px; --section-gap: 64px; --arrow-space: 34px; --title-drop: 0px; --title-gap: 32px; }
+  .page { flex-direction: column; align-items: stretch; gap: 0; }
+  .side, main { display: contents; }   /* order: name, title, contents bar, sections */
+  .home { order: 1; word-spacing: normal; margin-bottom: 24px; }
+  header { order: 2; }
+  nav { order: 3; margin-bottom: 32px; }
+  section { order: 4; }
+  .photo-beside { float: none; width: 100%; margin: 0 0 24px; }
+  .photos, .photos-packed, .links { margin-right: 0; }
+  .photos-packed .column { display: contents; }
+}
