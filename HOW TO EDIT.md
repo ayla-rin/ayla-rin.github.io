@@ -45,6 +45,9 @@ In a grid, `{full}` makes the photo fill the whole row.
 
 To make a photo a link, wrap it: `[![Caption](media/photo.jpg)](https://address)`
 
+In `photo-below`, `{fill}` crops the photo to end level with the photo beside the text. `{fill 20%}` chooses
+which part shows: `0%` is the top, `100%` is the bottom.
+
 The line goes inside one of these blocks:
 
     ::: gallery          click-through with < > arrows

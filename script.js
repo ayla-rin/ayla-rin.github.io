@@ -179,6 +179,21 @@ function stopmotion(text) {
   return box;
 }
 
+// Keeps a {fill} photo as tall as the space left beside the photo-beside.
+function fillBeside(box) {
+  const fit = () => {
+    const beside = box.parentElement?.querySelector('.photo-beside');
+    const photo = box.querySelector('img, video');
+    if (!beside || !photo) return;
+    const bottom = beside.querySelector('img, video, .placeholder, .cad')?.getBoundingClientRect().bottom;
+    const floating = getComputedStyle(beside).float !== 'none';
+    const space = Math.round(bottom - photo.getBoundingClientRect().top);
+    const height = floating ? `${Math.max(space, 0)}px` : '';
+    if (photo.style.height !== height) photo.style.height = height;
+  };
+  new ResizeObserver(fit).observe(document.body);
+}
+
 // Builds a "::: name ... :::" block from a markdown file.
 function block(name, text) {
   if (name === 'stopmotion') return stopmotion(text);
@@ -208,6 +223,13 @@ function block(name, text) {
     // Here the size is a share of the whole content width, like --beside-width.
     if (items[0].size !== 'full') box.style.setProperty('--beside-width', items[0].size);
     delete items[0].size;
+  }
+  if (name === 'photo-below' && /^fill\b/.test(items[0]?.size || '')) {
+    // {fill} crops the photo to end level with the photo-beside; {fill 20%} sets which part shows.
+    box.classList.add('fill');
+    box.style.setProperty('--fill-focus', items[0].size.slice(4).trim() || '50%');
+    delete items[0].size;
+    fillBeside(box);
   }
   if (name === 'photos-packed') {
     // Two columns that each stack with no gaps: 1st, 3rd, 5th left; 2nd, 4th, 6th right.

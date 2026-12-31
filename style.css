@@ -37,6 +37,7 @@
   --title-size: 32px;
   --heading-size: 24px;
   --body-size: 18px;
+  --intro-size: 24px;         /* first sentence on the homepage */
   --caption-font: 12px "IBM Plex Mono", monospace;   /* photo captions: size, font */
   --caption-size: 14px;       /* quote sources and grey boxes */
   --line-height: 1.7;
@@ -46,6 +47,7 @@
   --sidebar-gap: 48px;        /* contents bar to the text and photos */
   --text-width: 860px;        /* longest line of text; photos fill the browser */
   --beside-width: 45%;        /* the photo next to the text */
+  --fill-min-height: 180px;   /* {fill} photos never get shorter than this */
   --photos-per-row: 2;
   --links-per-row: 4;         /* inspiration thumbnails */
   --gallery-width: 90%;      /* smaller number = smaller gallery, e.g. 70% */
@@ -122,6 +124,11 @@ img, video { display: block; max-width: 100%; height: auto; }
 
 /* Sits under the text and fills the space left of a photo-beside */
 .photo-below { display: flow-root; margin: 24px 0; }
+.photo-below.fill img, .photo-below.fill video {
+  min-height: var(--fill-min-height);
+  object-fit: cover;
+  object-position: 50% var(--fill-focus);
+}
 
 .photos, .photos-packed, .links {
   clear: both;
@@ -187,6 +194,8 @@ img, video { display: block; max-width: 100%; height: auto; }
 /* ---------- Homepage ---------- */
 .homepage { --arrow-space: 0px; }                       /* no gallery arrows here */
 .homepage section:first-child { padding-top: var(--title-drop); }
+
+.homepage #about > p:first-of-type { font-size: var(--intro-size); line-height: 1.45; }
 
 .projects { width: var(--project-width); margin: var(--project-align); position: relative; right: var(--project-shift); display: grid; gap: var(--project-gap); }
 .projects figure { margin: var(--project-align); }
