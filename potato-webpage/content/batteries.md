@@ -12,11 +12,11 @@ Each acrylic panel holds seven cells wired in series, so their voltages add up t
 
 ::: gallery
 ![Machined Zinc on the CNC bed](media/batteries/fabrication/1.jpg)
-![Machined Zinc and Cooper electrodes](media/batteries/fabrication/2.jpg)
+![Machined zinc and copper electrodes](media/batteries/fabrication/2.jpg)
 ![PETG 3D printed top support](media/batteries/fabrication/3.jpg)
 ![Inside of tower with panels wired in series](media/batteries/fabrication/4.jpg)
 ![Tower prototype 1 - PLA proof of concept top and base supports](media/batteries/fabrication/5.jpg)
-![Laser cut recycled 1/4' acrylic](media/batteries/fabrication/6.jpg)
+![Laser cut recycled 1/4" acrylic](media/batteries/fabrication/6.jpg)
 ![Hardware encasing process](media/batteries/fabrication/7.jpg)
 ![Towers fully assembled](media/batteries/fabrication/8.jpg)
 :::

@@ -25,6 +25,7 @@
 - `# Heading` is a section heading, `## Heading` a smaller one
 - Leave a blank line between paragraphs
 - `[words](https://address)` is a link, `*italic*`, `**bold**`
+- Lines starting with `>` are a quote. Put the source in its own paragraph at the end (`>` on a blank line between them)
 - A line starting with `//` is a private note and never shows on the page.
   Visitors could still open the .md file itself, so delete anything sensitive.
 
@@ -57,11 +58,22 @@ The line goes inside one of these blocks:
 Use .jpg or .png photos and .mp4 videos. iPhone .HEIC photos won't show in most browsers:
 in Finder, right-click > Quick Actions > Convert Image.
 
+## 3D models
+STL files work like photos: `![Clamp](media/process/clamp.stl)`
+Visitors can drag to rotate, and click then scroll to zoom. The colour is `--cad-color` in `style.css`.
+If a model is on its side or upside down, add which direction is up: `{up y}`, `{up -z}` and so on
+(x, y, z, -x, -y or -z). To set the size too: `{60% up y}`.
+
+## Galleries
+Galleries move along by themselves until someone clicks, taps or uses the arrows. Change the time per photo
+with `--gallery-seconds` in `style.css`, or set it to `0` to turn this off.
+
 ## Stop motion
 Put the photos in `potato-webpage/media/exhibition/zine-frames` as `frame1.jpg`, `frame2.jpg`, and so on.
 To rename them together in Finder: select all > right-click > Rename > Format >
 Name and Index, custom format `frame`, start at 1.
 Change `speed` in `potato-webpage/content/exhibition.md` (photos per second). Clicking the animation pauses it.
+A `::: photos` block straight after it sits in the same row.
 
 ## Links grid
 In `potato-webpage/content/theory.md`, each thumbnail is one line. The web address goes in the last brackets:

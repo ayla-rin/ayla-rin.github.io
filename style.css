@@ -1,6 +1,31 @@
+/* The body and caption fonts. The files are in the fonts folder, so visitors don't need them installed. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-700-normal.woff2") format("woff2");
+  font-weight: bold;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* ---------- SETTINGS: change the look of the page here ---------- */
 :root {
-  --font: Arial, Helvetica, sans-serif;
+  --font: "IBM Plex Sans", Arial, sans-serif;     /* body text, side bar, banner */
+  --title-font: Arial, Helvetica, sans-serif;    /* your name, titles, headings */
   --background: #ffffff;
   --text: #000000;
   --accent: #D0021B;          /* links and the current section */
@@ -12,8 +37,9 @@
   --title-size: 32px;
   --heading-size: 24px;
   --body-size: 18px;
-  --caption-size: 13px;
-  --line-height: 1.5;
+  --caption-font: 12px "IBM Plex Mono", monospace;   /* photo captions: size, font */
+  --caption-size: 14px;       /* quote sources and grey boxes */
+  --line-height: 1.7;
 
   --left-margin: 48px;        /* browser edge to your name and the contents bar */
   --sidebar-width: 160px;     /* contents bar */
@@ -21,9 +47,13 @@
   --text-width: 860px;        /* longest line of text; photos fill the browser */
   --beside-width: 45%;        /* the photo next to the text */
   --photos-per-row: 2;
-  --links-per-row: 3;         /* inspiration thumbnails */
+  --links-per-row: 4;         /* inspiration thumbnails */
   --gallery-width: 90%;      /* smaller number = smaller gallery, e.g. 70% */
+  --gallery-seconds: 3;       /* time per photo until someone uses the gallery; 0 = never moves by itself */
   --gallery-shape: 3 / 2;     /* frame that gallery photos fit inside, uncropped */
+
+  --cad-color: #c8c8c8;       /* 3D models */
+  --cad-shape: 4 / 3;         /* shape of the 3D viewing area */
 
   --page-margin: 32px;
   --title-drop: 70px;         /* how far down the title starts (70px = level with "Bryant") */
@@ -49,12 +79,17 @@ body {
   background: var(--background);
 }
 a { color: var(--accent); }
-h1, h2, h3 { line-height: 1.25; margin: 0 0 16px; }
+h1, h2, h3 { font-family: var(--title-font); line-height: 1.25; margin: 0 0 16px; }
 h1 { font-size: var(--title-size); font-weight: normal; margin: var(--title-drop) 0 var(--title-gap); }
 h2 { font-size: var(--heading-size); }
 h3 { font-size: var(--body-size); margin-top: 32px; }
 p  { margin: 0 0 16px; }
 h2, h3, p, ul, ol { max-width: var(--text-width); }
+
+/* Quotes: lines starting with > in a markdown file. The last paragraph is the source. */
+blockquote { margin: 0 0 24px; padding-left: 20px; border-left: 2px solid var(--accent); }
+blockquote p { margin: 0 0 4px; font-style: italic; }
+blockquote p:last-child:not(:first-child) { font-style: normal; font-size: var(--caption-size); }
 
 .page { display: flex; gap: var(--sidebar-gap); align-items: flex-start; }
 main  { flex: 1; min-width: 0; }
@@ -67,6 +102,7 @@ section::after { content: ""; display: block; clear: both; }
   display: block;
   margin-bottom: var(--name-gap);
   color: var(--text);
+  font-family: var(--title-font);
   font-size: var(--name-size);
   line-height: 1.25;
   text-decoration: none;
@@ -78,7 +114,7 @@ nav a:hover, nav a.current { color: var(--accent); }
 
 /* ---------- Photos and videos ---------- */
 figure { margin: 0; }
-figcaption { font-size: var(--caption-size); margin-top: 8px; }
+figcaption { font: var(--caption-font); line-height: 1.4; margin-top: 8px; }
 img, video { display: block; max-width: 100%; height: auto; }
 .photos img, .photos video, .photos-packed img, .photos-packed video, .links img, .projects img, .photo-beside img, .photo-beside video, .photo-below img, .photo-below video { width: 100%; }
 
@@ -96,6 +132,9 @@ img, video { display: block; max-width: 100%; height: auto; }
   margin: 24px var(--arrow-space) 32px 0;
 }
 .photos-packed .column { display: flex; flex-direction: column; gap: var(--photo-gap); min-width: 0; }
+.links img { aspect-ratio: 4 / 3; object-fit: cover; }   /* same shape for every thumbnail */
+.links a { color: var(--text); text-decoration: none; }
+.links a:hover { color: var(--accent); }
 .links { grid-template-columns: repeat(var(--links-per-row), minmax(0, 1fr)); }
 
 .gallery {
@@ -116,13 +155,19 @@ img, video { display: block; max-width: 100%; height: auto; }
   border: 0;
   background: none;
   color: inherit;
-  font: 24px var(--font);
+  font: 24px var(--title-font);
   cursor: pointer;
 }
 .gallery button:last-child { justify-self: end; }
 .gallery button:hover { color: var(--accent); }
 
 .stopmotion img { width: 100%; cursor: pointer; }
+
+/* 3D models (.stl files) */
+.cad { width: 100%; aspect-ratio: var(--cad-shape); overflow: hidden; cursor: grab; }
+.cad:active { cursor: grabbing; }
+.cad canvas { display: block; }
+.gallery .cad { aspect-ratio: auto; }
 
 /* Grey box shown until the real photo or video is in its folder */
 .placeholder {
@@ -147,7 +192,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .projects figure { margin: var(--project-align); }
 .projects a { color: var(--text); text-decoration: none; }
 .projects a:hover { color: var(--accent); }
-.projects figcaption { font-size: var(--body-size); }
+.projects figcaption { font: var(--body-size)/var(--line-height) var(--title-font); }   /* project titles, not captions */
 
 /* Bottom banner: the negative margins stretch it to the edges of the window */
 footer {
@@ -179,6 +224,7 @@ footer .top { margin-top: auto; }       /* pushes "back to top" to the bottom */
   header { order: 2; }
   nav { order: 3; margin-bottom: 32px; }
   section { order: 4; }
+  .gallery figcaption { min-height: 2.8em; }   /* room for two lines, so the page doesn't jump */
   .photo-beside { float: none; width: 100%; margin: 0 0 24px; }
   .photos, .photos-packed, .links { margin-right: 0; }
   .photos-packed .column { display: contents; }

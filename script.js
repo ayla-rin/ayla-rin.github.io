@@ -23,8 +23,31 @@ function placeholder(path) {
   return el('div', 'placeholder', path);
 }
 
+// A 3D model from an .stl file. The viewer loads only on pages that need it.
+const cadViewer = new URL('cad-viewer.js', document.currentScript.src).href;
+let cadReady;
+function cad({ caption, path, up }) {
+  const box = el('div', 'cad');
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', caption ? `${caption} (3D model)` : '3D model');
+  const fail = (error) => {
+    console.error(path, error);
+    box.replaceWith(placeholder(path));
+  };
+  cadReady ||= new Promise((done, failed) => {
+    const script = el('script');
+    script.onload = done;
+    script.onerror = failed;
+    script.src = cadViewer;
+    document.head.append(script);
+  });
+  cadReady.then(() => window.showCad(box, path, up, fail)).catch(fail);
+  return box;
+}
+
 // A photo or video. Swaps itself for a grey placeholder if the file isn't there.
-function media({ caption, path }) {
+function media({ caption, path, up }) {
+  if (/\.stl$/i.test(path)) return cad({ caption, path, up });
   const isVideo = /\.(mp4|mov|webm|m4v)$/i.test(path);
   const node = el(isVideo ? 'video' : 'img');
   if (isVideo) {
@@ -55,6 +78,27 @@ function figure(item) {
   return fig;
 }
 
+// Moves a gallery along by itself until someone clicks, taps or tabs into it.
+// It also waits while the mouse is over it or it is off screen.
+function autoplay(box, caption, advance, count) {
+  const seconds = Number(getComputedStyle(document.documentElement).getPropertyValue('--gallery-seconds'));
+  if (!(seconds > 0) || count < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let visible = false;
+  let hovering = false;
+  caption.setAttribute('aria-live', 'off');
+  const observer = new IntersectionObserver((entries) => { visible = entries.at(-1).isIntersecting; }, { threshold: 0.3 });
+  observer.observe(box);
+  const timer = setInterval(() => { if (visible && !hovering && !document.hidden) advance(); }, seconds * 1000);
+  const stop = () => {
+    clearInterval(timer);
+    observer.disconnect();
+    caption.setAttribute('aria-live', 'polite');
+  };
+  box.addEventListener('pointerenter', (e) => { hovering = e.pointerType === 'mouse'; });
+  box.addEventListener('pointerleave', () => { hovering = false; });
+  for (const event of ['pointerdown', 'focusin', 'keydown']) box.addEventListener(event, stop, { once: true });
+}
+
 function gallery(items) {
   const box = el('div', 'gallery');
   const back = el('button', '', '<');
@@ -66,21 +110,29 @@ function gallery(items) {
   const caption = el('figcaption');
   caption.setAttribute('aria-live', 'polite');
   fig.append(frame, caption);
+  // Each photo is built once and kept, so going back to it is instant.
+  const slides = [];
+  const slide = (i) => {
+    if (!slides[i]) {
+      slides[i] = el('div', 'slide');
+      const { size } = items[i];
+      if (size && size !== 'full') slides[i].style.width = slides[i].style.height = size;
+      slides[i].append(media(items[i]));
+    }
+    return slides[i];
+  };
   let index = 0;
   const show = (i) => {
     index = (i + items.length) % items.length;
-    const slide = el('div', 'slide');
-    if (items[index].size && items[index].size !== 'full') {
-      slide.style.width = slide.style.height = items[index].size;
-    }
-    slide.append(media(items[index]));
-    frame.replaceChildren(slide);
+    frame.replaceChildren(slide(index));
     caption.textContent = items[index].caption;
+    slide((index + 1) % items.length);   // gets the next one loading
   };
   back.onclick = () => show(index - 1);
   next.onclick = () => show(index + 1);
   if (items.length) show(0);
   box.append(back, fig, next);
+  autoplay(box, caption, () => show(index + 1), items.length);
   return box;
 }
 
@@ -91,7 +143,7 @@ function stopmotion(text) {
   const speed = Number(setting('speed')) || 4;
   const caption = setting('caption') || '';
 
-  const box = el('div', 'photos');
+  const box = el('div', 'photos joins-next');
   const fig = el('figure', 'stopmotion');
   const empty = placeholder(`${folder}/frame1.jpg, frame2.jpg, ...`);
   fig.append(empty);
@@ -143,7 +195,13 @@ function block(name, text) {
   // A photo line can end with a size, e.g. {60%}, or {full} for a whole grid row.
   // Wrapping a photo as [![Caption](photo)](address) makes it a link.
   const items = [...text.matchAll(/!\[(.*?)\]\((.*?)\)(?:\]\((.*?)\))?[ \t]*(?:\{\s*(.*?)\s*\})?/g)]
-    .map(([, caption, path, url, size]) => ({ caption, path: path.trim(), url: url?.trim(), size }));
+    .map(([, caption, path, url, options = '']) => ({
+      caption,
+      path: path.trim(),
+      url: url?.trim(),
+      size: options.replace(/up\s+-?[xyz]/i, '').trim(),
+      up: options.match(/up\s+(-?[xyz])/i)?.[1].toLowerCase()   // 3D models: {up y}
+    }));
   if (name === 'gallery') return gallery(items);
   const box = el('div', name);   // "photos" or "photo-beside"
   if (name === 'photo-beside' && items[0]?.size) {
@@ -172,7 +230,12 @@ function render(target, markdown) {
   const parts = text.split(/^:::[ \t]*([a-z-]+)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm);
   for (let i = 0; i < parts.length; i += 3) {
     target.insertAdjacentHTML('beforeend', marked.parse(parts[i]));
-    if (parts[i + 1]) target.append(block(parts[i + 1], parts[i + 2]));
+    if (!parts[i + 1]) continue;
+    const box = block(parts[i + 1], parts[i + 2]);
+    const last = target.lastElementChild;
+    // Photos straight after a stop motion share its row.
+    if (parts[i + 1] === 'photos' && last?.classList.contains('joins-next')) last.append(...box.childNodes);
+    else target.append(box);
   }
 }
 
