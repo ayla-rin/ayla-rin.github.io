@@ -5,7 +5,7 @@
 
 | To change | Edit |
 |---|---|
-| Homepage text | `content/` (about, projects, resume, skills) |
+| Homepage text | `content/` (about, projects, resume, skills, photography) |
 | Homepage photos and resume PDF | `media/` |
 | Potato project text and photos | `potato-webpage/content/` and `potato-webpage/media/` |
 | Colours, sizes, spacing, font on every page | the SETTINGS list at the top of `style.css` |
@@ -60,6 +60,25 @@ The line goes inside one of these blocks:
 
 Use .jpg or .png photos and .mp4 videos. iPhone .HEIC photos won't show in most browsers:
 in Finder, right-click > Quick Actions > Convert Image.
+
+## The drawing beside Resume and Skills
+The picture is `media/resume/drawing-border.png`. In the SETTINGS list in `style.css`, `--border-width` changes its size
+(wider also means taller) and `--border-gap` the space between it and the text. It is hidden on phones and windows narrower than 1000px.
+Its caption is the `<figcaption>` line in the homepage `index.html`; `<em>` makes words italic.
+To remove it, delete the `border-drawing` figure (from `<figure` to `</figure>`) in the homepage `index.html` and set `--border-width` and `--border-gap` to `0px`.
+
+## The red bird above your name
+The picture is `media/about/bird.png`. In the SETTINGS list in `style.css`, `--bird-width` changes its size and `--bird-opacity` how faded it is.
+To remove it, delete the `<img class="bird" ...>` part of the `home` line in the homepage `index.html`.
+
+## Photography
+It is its own page, in the `photography` folder. The homepage link to it is in `content/photography.md`.
+1. Save photos in `photography/media/photos/`. Any name works, without spaces.
+2. Add a line for each in `photography/content/photos.md`: `![Caption](media/photos/beach.jpg){2025}`. The year goes in the curly brackets.
+
+They appear left to right in that order. Clicking one opens it large with its caption and year below; the arrow keys move between photos.
+Export photos at about 2400px on the long side so the page loads quickly.
+`--photography-columns` in the SETTINGS list in `style.css` changes how many are in a row.
 
 ## 3D models
 STL files work like photos: `![Clamp](media/process/clamp.stl)`

@@ -16,7 +16,7 @@ Data center energy and emissions modeling, greenhouse gas accounting, Excel mode
 Python, MATLAB, SQL, Git, HTML/CSS, JavaScript
 
 ## Fabrication
-CAD (Onshape, Autodesk Fusion), 3D printing, laser cutting, CNC milling, e-textiles
+CAD (Onshape, Autodesk Fusion), 3D printing, laser cutting, CNC milling, e-textiles, all-grain brewing and fermentation
 
 ## Design
 Figma, Adobe Photoshop, TouchDesigner, installation and exhibition design

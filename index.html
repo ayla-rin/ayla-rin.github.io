@@ -43,6 +43,7 @@
     "Digital fabrication",
     "3D printing",
     "E-textiles",
+    "Brewing and fermentation",
     "Sound installation"
   ],
   "sameAs": [
@@ -58,7 +59,7 @@
 
   <div class="page">
     <div class="side">
-      <a class="home" href="./">Ayla Rinsky Bryant</a>
+      <a class="home" href="./"><img class="bird" src="media/about/bird.png" width="265" height="155" alt="">Ayla Rinsky Bryant</a>
 
       <!-- The side bar links. Filled in automatically from the sections below. -->
       <nav aria-label="Contents"></nav>
@@ -68,8 +69,19 @@
     <main>
       <section id="about"    data-nav="About"    data-file="content/about.md"></section>
       <section id="projects" data-nav="Projects" data-file="content/projects.md"></section>
-      <section id="resume"   data-nav="Resume"   data-file="content/resume.md"></section>
-      <section id="skills"   data-nav="Skills"   data-file="content/skills.md"></section>
+
+      <!-- Everything inside this div has the drawing down its right side. -->
+      <div class="with-border">
+        <section id="resume"   data-nav="Resume"   data-file="content/resume.md"></section>
+        <section id="skills"   data-nav="Skills"   data-file="content/skills.md"></section>
+        <figure class="border-drawing">
+          <img src="media/resume/drawing-border.png" width="760" height="5556" alt="">
+          <figcaption>Watercolour and pen, (<em>augmented with AI</em>), 2026</figcaption>
+        </figure>
+      </div>
+
+      <!-- data-link makes the side bar open another page instead of scrolling. -->
+      <section id="photography" data-nav="Photography" data-link="photography/" data-file="content/photography.md"></section>
     </main>
   </div>
 

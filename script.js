@@ -46,7 +46,7 @@ function cad({ caption, path, up }) {
 }
 
 // A photo or video. Swaps itself for a grey placeholder if the file isn't there.
-function media({ caption, path, up }) {
+function media({ caption, path, up, lazy }) {
   if (/\.stl$/i.test(path)) return cad({ caption, path, up });
   const isVideo = /\.(mp4|mov|webm|m4v)$/i.test(path);
   const node = el(isVideo ? 'video' : 'img');
@@ -57,6 +57,7 @@ function media({ caption, path, up }) {
     node.setAttribute('aria-label', caption);
   } else {
     node.alt = caption;
+    if (lazy) node.loading = 'lazy';
   }
   node.onerror = () => node.replaceWith(placeholder(path));
   node.src = path;
@@ -133,6 +134,49 @@ function gallery(items) {
   if (items.length) show(0);
   box.append(back, fig, next);
   autoplay(box, caption, () => show(index + 1), items.length);
+  return box;
+}
+
+// A wall of photos. Clicking one opens it large, with its caption and year below.
+function photography(photos) {
+  const box = el('div', 'photography');
+  const view = el('dialog', 'viewer');
+  view.setAttribute('aria-label', 'Photo');
+  const fig = el('figure');
+  const caption = el('figcaption');
+  let index = 0;
+  const show = (i) => {
+    index = (i + photos.length) % photos.length;
+    const { caption: title, year } = photos[index];
+    caption.textContent = [title, year].filter(Boolean).join(', ');
+    fig.replaceChildren(media(photos[index]), caption);
+  };
+  const button = (text, label, action) => {
+    const node = el('button', '', text);
+    node.setAttribute('aria-label', label);
+    node.onclick = action;
+    return node;
+  };
+  const close = button('\u00d7', 'Close', () => view.close());
+  close.className = 'close';
+  view.append(close, button('<', 'Previous photo', () => show(index - 1)), fig, button('>', 'Next photo', () => show(index + 1)));
+  view.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+  view.addEventListener('click', (e) => { if (e.target === view || e.target === fig) view.close(); });
+
+  const count = Number(getComputedStyle(document.documentElement).getPropertyValue('--photography-columns')) || 3;
+  const columns = Array.from({ length: count }, () => el('div', 'column'));
+  photos.forEach((photo, i) => {
+    const open = el('button');
+    open.setAttribute('aria-label', `Open photo: ${photo.caption || i + 1}`);
+    open.style.order = i;   // keeps your order when phones show one column
+    open.append(media({ ...photo, lazy: true }));
+    open.onclick = () => { show(i); view.showModal(); };
+    columns[i % count].append(open);
+  });
+  box.append(...columns, view);
   return box;
 }
 
@@ -218,6 +262,7 @@ function block(name, text) {
       up: options.match(/up\s+(-?[xyz])/i)?.[1].toLowerCase()   // 3D models: {up y}
     }));
   if (name === 'gallery') return gallery(items);
+  if (name === 'photography') return photography(items.map(({ size, ...photo }) => ({ ...photo, year: size })));   // {2026}
   const box = el('div', name);   // "photos" or "photo-beside"
   if (name === 'photo-beside' && items[0]?.size) {
     // Here the size is a share of the whole content width, like --beside-width.
@@ -266,7 +311,7 @@ function contentsBar() {
   const sections = [...document.querySelectorAll('section[data-nav]')];
   const links = sections.map((section) => {
     const link = el('a', '', section.dataset.nav);
-    link.href = `#${section.id}`;
+    link.href = section.dataset.link || `#${section.id}`;   // data-link opens another page
     nav.append(link);
     return link;
   });
