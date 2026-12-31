@@ -73,6 +73,7 @@
   --bird-opacity: 100%;       /* 100% = full strength */
   --photography-columns: 3;   /* photos per row in Photography; phones show 1 */
   --photography-gap: 16px;    /* space between them */
+  --wall-size: 130px;         /* smallest width of a cutout in a wall; smaller number = more per row */
   --arrow-space: 46px;        /* room for the gallery arrow; photos stop here on the right */
 }
 
@@ -149,6 +150,11 @@ img, video { display: block; max-width: 100%; height: auto; }
 .links a { color: var(--text); text-decoration: none; }
 .links a:hover { color: var(--accent); }
 .links { grid-template-columns: repeat(var(--links-per-row), minmax(0, 1fr)); }
+
+/* A wall of cutouts with their names underneath */
+.wall { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--wall-size), 1fr)); gap: 40px 24px; margin: 24px 0 32px; }
+.wall img { width: 100%; }
+.wall figcaption { text-align: center; }
 
 .gallery {
   clear: both;
@@ -281,5 +287,6 @@ footer .top { margin-top: auto; }       /* pushes "back to top" to the bottom */
   .photos, .photos-packed, .links { margin-right: 0; }
   .photos-packed .column, .photography .column { display: contents; }
   .photography { flex-direction: column; }
+  .wall { --wall-size: 100px; gap: 32px 16px; }
   .viewer > button { padding: 12px; }
 }

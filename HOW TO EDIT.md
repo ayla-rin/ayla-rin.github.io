@@ -53,6 +53,7 @@ The line goes inside one of these blocks:
     ::: gallery          click-through with < > arrows
     ::: photos           grid, 2 per row
     ::: photos-packed    two columns with no gaps, for mixed portrait and landscape
+    ::: wall             small cutouts in rows with their names underneath
     ::: photo-beside     one photo to the right of the text
     ::: photo-below      one photo under the text, filling the space left of photo-beside
     ![Caption](media/...)

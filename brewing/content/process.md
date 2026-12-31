@@ -9,8 +9,8 @@
 // ADD: anything you did differently, measured, or got wrong and fixed.
 
 ::: photos
-![Mash](media/process/1.jpg)
+![Mash](media/process/1.mp4)
 ![Boil](media/process/2.jpg)
-![Fermentation](media/process/3.jpg)
-![Caption](media/process/4.jpg)
+![Cooling](media/process/3.mp4)
+![Fermentation](media/process/4.mp4)
 :::

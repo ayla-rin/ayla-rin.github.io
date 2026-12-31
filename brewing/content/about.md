@@ -1,7 +1,7 @@
 # About
 
 ::: photo-beside
-![Caption](media/about/1.jpg)
+![Caption](media/about/1.jpg){35%}
 :::
 
 The Science and Art of Brewing is a small hands-on class at The Cooper Union. Over a semester, the class brews 10-gallon batches of beer on electric equipment and studies the chemistry and microbiology behind each step.
