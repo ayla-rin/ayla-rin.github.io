@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The name shown in the browser tab -->
+  <title>Fallen Broken Street, full gallery – Ayla Rinsky Bryant</title>
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+
+  <div class="page">
+    <div class="side">
+      <!-- Link to the portfolio homepage. "../../../" means three folders above this one. -->
+      <a class="home" href="../../../">Ayla Rinsky Bryant</a>
+
+      <!-- The links back -->
+      <nav aria-label="Contents">
+        <a href="../../">Photography</a>
+        <a href="../">Selected</a>
+      </nav>
+    </div>
+
+    <!--
+      THE SECTIONS, in page order.
+        id        = the link address (e.g. index.html#batteries)
+        data-nav  = the short name in the contents bar (leave it out for no link)
+        data-file = the markdown file the section's text comes from
+      Move a line to reorder the page. Copy a line to add a section.
+    -->
+    <main>
+      <header data-file="content/title.md"></header>
+
+      <section id="photos" data-file="content/photos.md"></section>
+    </main>
+  </div>
+
+  <script src="../../../marked.js"></script>
+  <script src="../../../script.js"></script>
+</body>
+</html>

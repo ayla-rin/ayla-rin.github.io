@@ -120,6 +120,8 @@ section::after { content: ""; display: block; clear: both; }
 .home:hover { color: var(--accent); }
 nav a { display: block; padding: 3px 0; color: var(--text); text-decoration: none; }
 nav a:hover, nav a.current { color: var(--accent); }
+.side-note { margin-top: 28px; }   /* small text under the contents bar */
+.side-note p { font: var(--caption-font); line-height: 1.6; margin: 0; }
 
 /* ---------- Photos and videos ---------- */
 figure { margin: 0; }
@@ -285,6 +287,7 @@ footer .top { margin-top: auto; }       /* pushes "back to top" to the bottom */
   .home { order: 1; word-spacing: normal; margin-bottom: 24px; }
   header { order: 2; }
   nav { order: 3; margin-bottom: 32px; }
+  .side-note { order: 3; margin: 0 0 32px; }
   section { order: 4; }
   .gallery figcaption { min-height: 2.8em; }   /* room for two lines, so the page doesn't jump */
   .photo-beside { float: none; width: 100%; margin: 0 0 24px; }

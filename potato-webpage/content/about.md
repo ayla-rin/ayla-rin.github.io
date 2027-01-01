@@ -1,5 +1,5 @@
 // Cover gallery: final and installation photos. Add a line per photo.
-A sculpture in which 63 potato halves power a tiny language model tasked to write a story. As the potatoes die, the model's cohernce decays. *Their lives are interconnected.* 
+A sculpture in which 63 potato halves power a tiny language model tasked to write a story. As the potatoes die, the model's coherence decays. *Their lives are interconnected.* 
 
 **Exhibited at Hex House December 2026.**
 

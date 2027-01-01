@@ -75,11 +75,13 @@ To remove it, delete the `<img class="bird" ...>` part of the `home` line in the
 
 ## Photography
 It is its own page, in the `photography` folder. The homepage link to it is in `content/photography.md`.
+The small "Available for shoots" note in its side bar is in `photography/content/note.md`.
 1. Save photos in `photography/media/photos/`. Any name works, without spaces.
 2. Add a line for each in `photography/content/photos.md`: `![Caption](media/photos/beach.jpg){2025}`. The year goes in the curly brackets.
 
 **Campaigns** each have their own page: `photography/fallen-broken-street` and `photography/pirates-dreaming`.
 Save photos in that folder's `media`, and list them in its `content/photos.md`. `1.jpg` is also the cover.
+Fallen Broken Street and Pirates Dreaming each have two lists: `content/photos.md` is the selected gallery, and `all/content/photos.md` is the full one. The selected photos have no watermark (`media/selected`); the full set does (`media/full`).
 
 They appear left to right in that order. Clicking one opens it large with its caption and year below; the arrow keys move between photos.
 Export photos at about 2400px on the long side so the page loads quickly.

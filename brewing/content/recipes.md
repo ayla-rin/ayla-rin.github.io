@@ -19,6 +19,6 @@ Some beers we were inspired by when brewing our batches.
 ![Memento Vivere, Tree House](media/recipes/memento-vivere.webp)
 ![Pannepot Vintage Ale](media/recipes/pannepot.webp)
 ![Single Shot, Tree House](media/recipes/single-shot.webp)
-![XX, Tree House](media/recipes/tree-house-campfire.webp)
-![XX](media/recipes/kitchen-can.webp)
+![Twigs, Tree House](media/recipes/tree-house-campfire.webp)
+![Midnight Snack, Treehouse](media/recipes/kitchen-can.webp)
 :::
