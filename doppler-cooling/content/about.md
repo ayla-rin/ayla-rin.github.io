@@ -8,4 +8,4 @@ An interactive simulation of laser cooling in one dimension. A particle bounces 
 
 The mass, starting velocity and laser frequency can all be changed. The chirp button retunes the lasers as the particle slows, so it keeps cooling.
 
-Made with [Xano Sweeting](https://github.com/onaxs/portfolio).
+Made with [Xano Sweeting](https://github.com/onaxs/portfolio) and Elise Dano for Quantum Entanglment elective. 

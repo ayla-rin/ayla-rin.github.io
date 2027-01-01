@@ -52,6 +52,7 @@ The line goes inside one of these blocks:
 
     ::: gallery          click-through with < > arrows
     ::: photos           grid, 2 per row
+    ::: photos-row       all in one row, for steps in a process
     ::: photos-packed    two columns with no gaps, for mixed portrait and landscape
     ::: wall             small cutouts in rows with their names underneath
     ::: photo-beside     one photo to the right of the text

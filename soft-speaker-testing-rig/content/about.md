@@ -1,14 +1,13 @@
 # About
 
 ::: photo-beside
-![Caption](media/about/1.jpg)
+![CAD model of the rig](media/about/1.jpg)
 :::
 
-Project text goes here. Edit it in soft-speaker-testing-rig/content/about.md.
+A rig for measuring how a speaker inside a pillow sounds to the person sleeping on it. It was built to test our [E-textile Soft Speaker](../soft-speaker/).
 
-::: photos
-![Caption](media/process/1.jpg)
-![Clamp](media/process/rig - Clamp.stl){up y}
-![PVC base](media/process/rig - PVC_base_print.stl){up y}
-![Head](media/process/rock_head_half_fullprint.stl){up -z}
-:::
+A standard speaker test puts a microphone in open air. Our speaker is pressed between a pillow and an ear, which changes what you hear, so we built a life-size head with a microphone in each ear and laid it on the pillow.
+
+The head turns in 5° steps to copy different sleeping positions, and moves up and down to change how hard it presses into the pillow.
+
+Made with Jacob Shron for our senior capstone at The Cooper Union. Thank you to Xano Sweeting for help with the CAD, Max Summers from the woodshop and Jessica Shen from the EE Lab.

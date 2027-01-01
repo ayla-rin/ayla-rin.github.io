@@ -151,6 +151,10 @@ img, video { display: block; max-width: 100%; height: auto; }
 .links a:hover { color: var(--accent); }
 .links { grid-template-columns: repeat(var(--links-per-row), minmax(0, 1fr)); }
 
+/* One row of photos, however many there are. Phones show two per row. */
+.photos-row { clear: both; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--photo-gap); margin: 24px var(--arrow-space) 32px 0; }
+.photos-row img, .photos-row video { width: 100%; }
+
 /* A wall of cutouts with their names underneath */
 .wall { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--wall-size), 1fr)); gap: 40px 24px; margin: 24px 0 32px; }
 .wall img { width: 100%; }
@@ -287,6 +291,7 @@ footer .top { margin-top: auto; }       /* pushes "back to top" to the bottom */
   .photos, .photos-packed, .links { margin-right: 0; }
   .photos-packed .column, .photography .column { display: contents; }
   .photography { flex-direction: column; }
+  .photos-row { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-right: 0; }
   .wall { --wall-size: 100px; gap: 32px 16px; }
   .viewer > button { padding: 12px; }
 }
