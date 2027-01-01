@@ -23,11 +23,11 @@ Modeled how entanglement breaks down in noisy multi-qubit systems, using MATLAB.
 Developed 3D scanning software for creating custom medical casts.
 
 **Summer STEM Teaching Assistant**, The Cooper Union\
-*June 2024 – Present*\
-Teach CAD, circuit design, robotics and Arduino programming to high school students.
+*June 2025 – Aug 2025*\
+Taught CAD, circuit design, robotics and Arduino programming to high school students.
 
 **Teaching Assistant, Calculus**, The Cooper Union\
-*Aug 2024 – Present*
+*Aug 2024 – May 2026*
 
 ## Awards
 

@@ -11,7 +11,7 @@ A sculpture in which 63 potato halves power a tiny language model tasked to writ
 ![Hex House Exhibition 4 - Battery Tower Details](media/about/gallery/4.jpg)
 ![Hex House Exhibition 5 - Setup angle 1](media/about/gallery/5.jpg)
 ![Hex House Exhibition 6 - Setup angle 2](media/about/gallery/6.jpg)
-![Hex House Exhibition 7 - Artist with piece](media/about/gallery/7.jpg)
+//![Hex House Exhibition 7 - Artist with piece](media/about/gallery/7.jpg)
 :::
 
 # About
