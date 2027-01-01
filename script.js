@@ -146,7 +146,9 @@ function photography(photos) {
   const caption = el('figcaption');
   let index = 0;
   const show = (i) => {
+    const step = i < index ? -1 : 1;
     index = (i + photos.length) % photos.length;
+    while (photos[index].url) index = (index + step + photos.length) % photos.length;   // skips linked photos
     const { caption: title, year } = photos[index];
     caption.textContent = [title, year].filter(Boolean).join(', ');
     fig.replaceChildren(media(photos[index]), caption);
@@ -169,11 +171,12 @@ function photography(photos) {
   const count = Number(getComputedStyle(document.documentElement).getPropertyValue('--photography-columns')) || 3;
   const columns = Array.from({ length: count }, () => el('div', 'column'));
   photos.forEach((photo, i) => {
-    const open = el('button');
-    open.setAttribute('aria-label', `Open photo: ${photo.caption || i + 1}`);
+    const open = el(photo.url ? 'a' : 'button');   // a linked photo opens its link instead
+    open.setAttribute('aria-label', photo.url ? `Photo, ${photo.caption || i + 1}. Opens the post` : `Open photo: ${photo.caption || i + 1}`);
     open.style.order = i;   // keeps your order when phones show one column
     open.append(media({ ...photo, lazy: true }));
-    open.onclick = () => { show(i); view.showModal(); };
+    if (photo.url) open.href = photo.url;
+    else open.onclick = () => { show(i); view.showModal(); };
     columns[i % count].append(open);
   });
   box.append(...columns, view);

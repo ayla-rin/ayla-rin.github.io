@@ -7,6 +7,6 @@ A stepper motor turns the arm. Its driver and controller fit in a small plastic 
 ::: photos-packed
 ![The arm turning](media/process/1.mp4){60%}
 ![Belt, pulley and motor](media/process/1.jpg){70%}
-![Drawing of the base](media/build/base-drawing.png){70%}
+![Fusion sketch of the base](media/build/base-drawing.png){70%}
 ![Motor driver and speed controller](media/process/2.jpg){70%}
 :::
